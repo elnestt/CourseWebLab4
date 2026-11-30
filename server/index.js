@@ -728,6 +728,24 @@ app.get('/api/games/:id', async (req, res) => {
   res.json(enriched);
 });
 
+app.get('/api/games/:id/logs', (req, res) => {
+  const db = readDb();
+  const gameId = Number(req.params.id);
+  const logs = db.logs
+    .filter((l) => Number(l.gameId) === gameId)
+    .sort((a, b) => String(b.updatedAt || '').localeCompare(String(a.updatedAt || '')))
+    .map((l) => {
+      const author = db.users.find((u) => Number(u.id) === Number(l.userId));
+      return {
+        ...l,
+        user: author
+          ? { id: author.id, name: author.name, role: author.role }
+          : { id: l.userId, name: `Мандрівник #${l.userId}` },
+      };
+    });
+  res.json(logs);
+});
+
 app.post('/api/games', authMiddleware, adminMiddleware, async (req, res) => {
   const db = readDb();
   const { genres } = await getCatalogWithGenres(db);
