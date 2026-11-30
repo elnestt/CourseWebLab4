@@ -1,4 +1,4 @@
-# Звіт з лабораторної роботи 6
+﻿# Звіт з лабораторної роботи 6
 
 ## Тема роботи: Події реального часу (Socket.io), інтерактивні віджети, PWA, SEO, модульне тестування та CI/CD
 
@@ -78,31 +78,31 @@ CourseWebLab4/
 ## Скріншоти тестування
 
 1. **Сповіщення Socket.io та індикатор онлайн-статусу:**
-![Сповіщення Socket.io та онлайн-статус](../../../../c:/Users/PC/docs/screenshots/6.1.jpg)
+![Сповіщення Socket.io та онлайн-статус](../../docs/screenshots/6.1.jpg)
 
 2. **Нескінченне прокручування (Infinite Scroll) на Головній сторінці:**
-![Infinite Scroll на Головній](../../../../c:/Users/PC/docs/screenshots/6.2.jpg)
+![Infinite Scroll на Головній](../../docs/screenshots/6.2.jpg)
 
 3. **Діаграма Recharts та «Черга пріоритетних квестів» (Drag & Drop) у Ратуші:**
-![Діаграма Recharts та Drag & Drop](../../../../c:/Users/PC/docs/screenshots/6.3.jpg)
+![Діаграма Recharts та Drag & Drop](../../docs/screenshots/6.3.jpg)
 
 4. **Вкладка «Розділи керування (CRUD)» у Ратуші (`/dashboard`):**
-![Розділи керування CRUD](../../../../c:/Users/PC/docs/screenshots/6.4.jpg)
+![Розділи керування CRUD](../../docs/screenshots/6.4.jpg)
 
 5. **Обрізання герба героя (`react-easy-crop`) у Налаштуваннях (`/settings`):**
-![Обрізання герба героя](../../../../c:/Users/PC/docs/screenshots/6.5.jpg)
+![Обрізання герба героя](../../docs/screenshots/6.5.jpg)
 
 6. **Каталог / CRUD-інтерфейс керування сувоями:**
-![Каталог та CRUD-інтерфейс](../../../../c:/Users/PC/docs/screenshots/6.6.jpg)
+![Каталог та CRUD-інтерфейс](../../docs/screenshots/6.6.jpg)
 
 7. **Робота PWA у режимі Offline (Service Worker та кеш):**
-![PWA в режимі Offline](../../../../c:/Users/PC/docs/screenshots/6.7.jpg)
+![PWA в режимі Offline](../../docs/screenshots/6.7.jpg)
 
 8. **Звіт аудиту Lighthouse:**
-![Звіт аудиту Lighthouse](../../../../c:/Users/PC/docs/screenshots/6.8.jpg)
+![Звіт аудиту Lighthouse](../../docs/screenshots/6.8.jpg)
 
 9. **Успішний деплой проєкту на Vercel:**
-![Деплой на Vercel](../../../../c:/Users/PC/docs/screenshots/6.9.jpg)
+![Деплой на Vercel](../../docs/screenshots/6.9.jpg)
 
 ## Висновки
 
