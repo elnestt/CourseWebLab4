@@ -1,43 +1,30 @@
-# QuestLog — Гільдійська дошка квестів та літопис проходжень
+# QuestLog
 
-Клієнт-серверний вебзастосунок для обліку ігор, ведення щоденника проходжень та взаємодії спільноти гравців, оформлений у стилістиці середньовічної гільдії.
+Клієнт-серверний вебзастосунок у середньовічній стилістиці гільдії шукачів пригод для каталогізації ігор («сувоїв»), ведення щоденника проходжень («Журналу»), перегляду учасників гільдії та аналітики у «Ратуші».
 
-## Технологічний стек
-
-- **Frontend:** React 19, TypeScript 6, Vite 8, Tailwind CSS v4
-- **Маршрутизація та стан:** React Router, TanStack Query (React Query), Zustand
-- **Мережевий шар:** Axios (JWT-інтерцептори), React Hot Toast
-- **Backend:** Node.js, Express REST API (`server/index.js`), JSON-сховище (`server/db.json`)
-- **Зовнішні API:** SteamSpy API та Steam Store Search / AppDetails API
-
-## Основний функціонал
-
-- **Дошка оголошень (`/`):** каталог ігор зі Steam API, фільтрація за жанрами, пагінація та миттєвий глобальний пошук ігор і гравців у шапці.
-- **Журнал квестів (`/logs`):** особистий щоденник проходжень (CRUD-операції: статус, платформа, оцінка, витрачені години, нотатки).
-- **Гільдія (`/players`, `/users/:id`):** перегляд публічних профілів інших користувачів, їхніх улюблених ігор та статистики.
-- **Авторизація та ролі (`/login`, `/register`):** JWT-аутентифікація з розмежуванням прав (`USER` та `ADMIN`).
-- **Ратуша (`/dashboard`, `/games`):** адміністративна панель для керування каталогом ігор (створення, редагування, видалення).
-- **Теми оформлення:** перемикання між світлою темою («денний пергамент») та темною («нічний дуб»).
+## Основні можливості (Лабораторна робота №6)
+- Real-time (Socket.io): сповіщення, індикатор онлайну та live-оновлення даних.
+- Інтерактивний інтерфейс: Recharts, dnd-kit, Headless UI, react-easy-crop, react-day-picker, Tiptap, motion та React.lazy + Suspense.
+- PWA та SEO: Service Worker (Workbox), маніфест PWA, Open Graph, robots.txt та sitemap.xml.
+- Тести та деплой: Vitest, GitHub Actions та Vercel.
 
 ## Запуск проєкту
+npm install
+npm run dev:all
 
-1. Встановити залежності:
-   ```bash
-   npm install
-   ```
-2. Запустити одночасно Express API-сервер та Vite-клієнт:
-   ```bash
-   npm run dev:all
-   ```
-   - Frontend: `http://localhost:5173`
-   - Backend API: `http://localhost:3000/api`
+Збірка та локальний прев’ю-сервер:
+npm run build
+npm run preview
 
-## Тестові облікові записи
+Запуск тестів:
+npm test
 
-- **Адміністратор (`ADMIN`):** `denys.skopin@example.com` / `password123`
-- **Користувач (`USER`):** `olena.k@example.com` / `password123`
+## Показники Lighthouse
+- Performance: 79
+- Accessibility: 100
+- Best Practices: 96
+- SEO: 92
 
-## Звіти
-
-- [Звіт з лабораторної роботи 4](reports/lab4-report.md)
-- [Звіт з лабораторної роботи 5](reports/lab5-report.md)
+## Документація
+- Звіт до лабораторної роботи №6: reports/lab6-report.md
+- Скріншоти: docs/screenshots/ (6.1.jpg - 6.9.jpg)
