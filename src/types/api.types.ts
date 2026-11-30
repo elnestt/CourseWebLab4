@@ -1,20 +1,26 @@
 export type UserRole = 'USER' | 'MODERATOR' | 'ADMIN';
-
 export type GameStatus = 'PLAYING' | 'COMPLETED' | 'BACKLOG' | 'DROPPED' | 'WISHLIST';
 
 export interface User {
   id: number;
-  name: string;
   email: string;
+  name: string;
   role: UserRole;
-  createdAt: string;
+  bio?: string;
+  createdAt?: string;
+}
+
+export interface AuthResponse {
+  message: string;
+  user: User;
+  tokens: { accessToken: string; refreshToken: string };
 }
 
 export interface Genre {
   id: number;
   name: string;
   slug: string;
-  description?: string | null;
+  _count?: { games: number };
 }
 
 export interface GameReview {
@@ -24,29 +30,47 @@ export interface GameReview {
   status: GameStatus;
   text: string;
   createdAt: string;
+  comment?: string;
+  hasSpoilers?: boolean;
+  user?: Pick<User, 'id' | 'name'>;
 }
 
 export interface Game {
   id: number;
   title: string;
   slug: string;
-  description?: string | null;
-  developer?: string | null;
-  publisher?: string | null;
-  releaseDate?: string | null;
-  coverUrl?: string | null;
-  averageRating: number;
-  mainStoryHours?: number;
+  description: string;
+  releaseDate: string;
+  developer: string;
+  publisher?: string;
+  coverUrl: string;
+  rating?: number;
+  averageRating?: number;
+  createdAt?: string;
+  updatedAt?: string;
+  mainStoryHours: number;
   completionistHours?: number;
   platforms?: string[];
-  reviews?: GameReview[];
   genreId: number;
-  genre?: Genre;
-  createdAt: string;
-  updatedAt: string;
+  genre: Genre;
+  reviews?: GameReview[];
+  _count?: { logs: number; reviews: number };
 }
 
-export interface Pagination {
+export interface GameLog {
+  id: number;
+  userId: number;
+  gameId: number;
+  status: GameStatus;
+  rating?: number | null;
+  hoursPlayed: number;
+  platform: string;
+  notes?: string | null;
+  updatedAt: string;
+  game?: Pick<Game, 'id' | 'title' | 'coverUrl' | 'developer' | 'rating' | 'genre'>;
+}
+
+export interface PaginationMeta {
   page: number;
   limit: number;
   total: number;
@@ -56,7 +80,7 @@ export interface Pagination {
 
 export interface PaginatedResponse<T> {
   data: T[];
-  pagination: Pagination;
+  pagination: PaginationMeta;
 }
 
 export interface ApiError {

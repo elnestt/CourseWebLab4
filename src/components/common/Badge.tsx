@@ -1,32 +1,30 @@
-import type { ComponentProps } from 'react';
+import type { ReactNode } from 'react';
 
-interface BadgeProps extends ComponentProps<'span'> {
-  variant?: 'default' | 'primary' | 'success' | 'warning' | 'danger';
+type BadgeVariant = 'primary' | 'success' | 'warning' | 'danger' | 'neutral';
+
+interface BadgeProps {
+  variant?: BadgeVariant;
+  className?: string;
+  children: ReactNode;
 }
 
-const variantClasses: Record<NonNullable<BadgeProps['variant']>, string> = {
-  default:
-    'border-slate-200 bg-slate-100/90 text-slate-700 dark:border-white/10 dark:bg-white/10 dark:text-slate-200',
+const VARIANT_CLASSES: Record<BadgeVariant, string> = {
   primary:
-    'border-primary-200 bg-primary-50 text-primary-700 dark:border-primary-400/30 dark:bg-primary-500/15 dark:text-primary-200',
+    'border-amber-700/35 bg-amber-800/15 text-amber-900 dark:border-amber-400/30 dark:bg-amber-500/15 dark:text-amber-200',
   success:
-    'border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-400/30 dark:bg-emerald-500/15 dark:text-emerald-300',
+    'border-emerald-800/35 bg-emerald-800/15 text-emerald-900 dark:border-emerald-400/30 dark:bg-emerald-500/15 dark:text-emerald-200',
   warning:
-    'border-amber-200 bg-amber-50 text-amber-700 dark:border-amber-400/30 dark:bg-amber-500/15 dark:text-amber-300',
+    'border-orange-800/35 bg-orange-800/15 text-orange-900 dark:border-orange-400/30 dark:bg-orange-500/15 dark:text-orange-200',
   danger:
-    'border-rose-200 bg-rose-50 text-rose-700 dark:border-rose-400/30 dark:bg-rose-500/15 dark:text-rose-300',
+    'border-red-800/40 bg-red-900/20 text-red-900 dark:border-red-400/35 dark:bg-red-900/40 dark:text-red-200',
+  neutral:
+    'border-stone-500/30 bg-stone-500/10 text-stone-700 dark:border-stone-400/25 dark:bg-stone-500/15 dark:text-stone-300',
 };
 
-export default function Badge({
-  variant = 'default',
-  className = '',
-  children,
-  ...props
-}: BadgeProps) {
+export default function Badge({ variant = 'neutral', className = '', children }: BadgeProps) {
   return (
     <span
-      className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-semibold tracking-wide ${variantClasses[variant]} ${className}`}
-      {...props}
+      className={`inline-flex items-center gap-1 rounded-md border px-2.5 py-0.5 text-xs font-semibold ${VARIANT_CLASSES[variant]} ${className}`}
     >
       {children}
     </span>

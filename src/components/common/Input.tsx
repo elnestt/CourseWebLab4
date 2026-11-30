@@ -1,45 +1,36 @@
-import type { ComponentProps, ReactNode } from 'react';
+import { forwardRef, type InputHTMLAttributes } from 'react';
 
-interface InputProps extends ComponentProps<'input'> {
+interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
   label?: string;
   error?: string;
-  icon?: ReactNode;
 }
 
-export default function Input({ label, error, icon, id, className = '', ...props }: InputProps) {
-  const inputId = id ?? label?.toLowerCase().replace(/\s+/g, '-');
-
-  return (
-    <div className="flex flex-col gap-1.5">
-      {label && (
-        <label
-          htmlFor={inputId}
-          className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400"
-        >
-          {label}
-        </label>
-      )}
-      <div className="relative">
-        {icon && (
-          <span className="pointer-events-none absolute inset-y-0 left-3.5 flex items-center text-slate-400">
-            {icon}
-          </span>
+const Input = forwardRef<HTMLInputElement, InputProps>(
+  ({ label, error, className = '', id, ...props }, ref) => {
+    const inputId = id ?? label?.toLowerCase().replace(/\s+/g, '-');
+    return (
+      <div className="w-full">
+        {label && (
+          <label
+            htmlFor={inputId}
+            className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-amber-950/80 dark:text-amber-200/80"
+          >
+            {label}
+          </label>
         )}
         <input
+          ref={ref}
           id={inputId}
-          className={`w-full rounded-xl border border-slate-300/90 bg-white/90 py-2.5 text-sm text-slate-900 shadow-xs backdrop-blur placeholder:text-slate-400 transition-all focus:border-primary-500 focus:outline-none focus:ring-3 focus:ring-primary-500/20 dark:border-white/10 dark:bg-[#111522]/90 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-primary-400 ${
-            icon ? 'pl-10 pr-4' : 'px-4'
-          } ${
-            error ? 'border-rose-500 focus:border-rose-500 focus:ring-rose-500/20' : ''
+          className={`h-10 w-full rounded-xl border border-amber-900/25 bg-[#fdf8ee] px-3.5 text-sm text-[#2b1d12] placeholder:text-amber-900/40 outline-none transition focus:border-amber-600 focus:ring-2 focus:ring-amber-500/20 dark:border-amber-500/25 dark:bg-[#160f0a] dark:text-amber-50 dark:placeholder:text-amber-200/35 dark:focus:border-amber-400 ${
+            error ? 'border-red-600 focus:border-red-600' : ''
           } ${className}`}
           {...props}
         />
+        {error && <p className="mt-1 text-xs font-medium text-red-700 dark:text-red-400">{error}</p>}
       </div>
-      {error && (
-        <p role="alert" className="text-xs font-medium text-rose-600 dark:text-rose-400">
-          {error}
-        </p>
-      )}
-    </div>
-  );
-}
+    );
+  }
+);
+
+Input.displayName = 'Input';
+export default Input;

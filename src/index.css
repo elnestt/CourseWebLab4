@@ -1,75 +1,79 @@
-@import 'tailwindcss';
+@import "tailwindcss";
 
 @custom-variant dark (&:where(.dark, .dark *));
-@custom-variant hover (&:hover);
 
 @theme {
-  --color-primary-50: #eef2ff;
-  --color-primary-100: #e0e7ff;
-  --color-primary-200: #c7d2fe;
-  --color-primary-400: #818cf8;
-  --color-primary-500: #6366f1;
-  --color-primary-600: #4f46e5;
-  --color-primary-700: #4338ca;
-  --color-primary-900: #312e81;
-  --color-surface-dark: #090b10;
-  --color-card-dark: #111522;
-  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-sans: "Lora", Georgia, serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+
+  --color-primary-50: #fffbeb;
+  --color-primary-100: #fef3c7;
+  --color-primary-200: #fde68a;
+  --color-primary-300: #fcd34d;
+  --color-primary-400: #fbbf24;
+  --color-primary-500: #d97706;
+  --color-primary-600: #b45309;
+  --color-primary-700: #92400e;
+  --color-primary-800: #78350f;
+  --color-primary-900: #451a03;
 }
 
 @layer base {
-  html {
-    scroll-behavior: smooth;
-    color-scheme: light;
-  }
-
-  html.dark {
-    color-scheme: dark;
-  }
-
   body {
-    @apply antialiased selection:bg-primary-500/30 selection:text-primary-600 dark:selection:text-primary-200;
+    font-family: "Lora", Georgia, serif;
+    background-image:
+      radial-gradient(circle at 20% 0%, rgba(180, 83, 9, 0.08), transparent 45%),
+      radial-gradient(circle at 85% 100%, rgba(120, 53, 15, 0.08), transparent 45%);
   }
 
-  * {
-    scrollbar-width: thin;
-    scrollbar-color: rgba(148, 163, 184, 0.35) transparent;
+  .dark body {
+    background-image:
+      radial-gradient(circle at 15% 0%, rgba(217, 119, 6, 0.09), transparent 45%),
+      radial-gradient(circle at 85% 100%, rgba(153, 27, 27, 0.08), transparent 50%);
   }
 
-  html.dark * {
-    scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
+  h1, h2, h3, .font-medieval {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    letter-spacing: 0.01em;
   }
+}
 
-  ::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
-  }
+/* Фактура дерев'яної дошки та пергаментного сувою */
+.quest-board-wood {
+  background-color: #1c130c;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.015) 0px,
+      rgba(255, 255, 255, 0.015) 2px,
+      transparent 2px,
+      transparent 18px
+    ),
+    radial-gradient(circle at top, rgba(217, 119, 6, 0.16), transparent 65%);
+}
 
-  ::-webkit-scrollbar-button {
-    display: none;
-    width: 0;
-    height: 0;
-  }
+.parchment-card {
+  position: relative;
+  background: linear-gradient(180deg, #fbf4e4 0%, #f2e4c8 100%);
+  border: 1px solid rgba(146, 64, 14, 0.32);
+  box-shadow:
+    0 10px 24px -10px rgba(43, 29, 18, 0.25),
+    inset 0 0 28px rgba(180, 130, 70, 0.14);
+}
 
-  ::-webkit-scrollbar-track {
-    background: transparent;
-    margin-block: 12px;
-  }
+.dark .parchment-card {
+  background: linear-gradient(180deg, #211710 0%, #18110b 100%);
+  border: 1px solid rgba(217, 119, 6, 0.26);
+  box-shadow:
+    0 14px 28px -12px rgba(0, 0, 0, 0.7),
+    inset 0 0 32px rgba(217, 119, 6, 0.05);
+}
 
-  ::-webkit-scrollbar-thumb {
-    border-radius: 9999px;
-    background-color: rgba(148, 163, 184, 0.35);
-  }
-
-  ::-webkit-scrollbar-thumb:hover {
-    background-color: rgba(99, 102, 241, 0.65);
-  }
-
-  html.dark ::-webkit-scrollbar-thumb {
-    background-color: rgba(255, 255, 255, 0.16);
-  }
-
-  html.dark ::-webkit-scrollbar-thumb:hover {
-    background-color: rgba(129, 140, 248, 0.65);
-  }
+/* Сургучева печатка */
+.wax-seal {
+  background: radial-gradient(circle at 30% 30%, #dc2626, #991b1b 70%, #7f1d1d 100%);
+  box-shadow:
+    0 3px 8px rgba(0, 0, 0, 0.45),
+    inset 0 1px 2px rgba(254, 202, 202, 0.45);
+  border: 1px solid rgba(253, 230, 138, 0.35);
 }
