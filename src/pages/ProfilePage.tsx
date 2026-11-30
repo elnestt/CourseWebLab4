@@ -72,7 +72,7 @@ export default function ProfilePage() {
     <div className="mx-auto max-w-5xl">
       <Breadcrumbs items={[{ label: 'Вітрина', to: '/' }, { label: 'Профіль гравця' }]} />
 
-      <div className="mb-6 flex flex-col justify-between gap-5 rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm sm:flex-row sm:items-start sm:p-8 dark:border-white/10 dark:bg-[#111522]">
+      <div className="mb-6 flex flex-col justify-between gap-5 rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm sm:flex-row sm:items-start sm:p-8 dark:border-white/10 dark:bg-[#1c130c]">
         <div className="flex items-start gap-4">
           <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-primary-500 to-indigo-600 text-xl font-extrabold text-white shadow-md shadow-primary-600/30">
             {initials}
@@ -85,11 +85,11 @@ export default function ProfilePage() {
                 <span>{user?.role ?? 'USER'}</span>
               </Badge>
             </div>
-            <p className="mt-1 flex items-center gap-1.5 text-sm text-slate-500 dark:text-slate-400">
+            <p className="mt-1 flex items-center gap-1.5 text-sm text-slate-500 dark:text-amber-200/70">
               <Mail className="h-4 w-4" />
               <span>{user?.email}</span>
             </p>
-            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-600 dark:text-amber-100/85">
               {user?.bio
                 ? user.bio
                 : 'Опис профілю ще не заповнено. Ви можете додати інформацію про себе у налаштуваннях.'}
@@ -114,24 +114,24 @@ export default function ProfilePage() {
       </div>
 
       <div className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <div className="rounded-2xl border border-slate-200/80 bg-white p-5 dark:border-white/10 dark:bg-[#111522]">
-          <div className="flex items-center justify-between text-slate-400">
+        <div className="rounded-2xl border border-slate-200/80 bg-white p-5 dark:border-white/10 dark:bg-[#1c130c]">
+          <div className="flex items-center justify-between text-amber-200/70">
             <span className="text-xs font-semibold uppercase">Граю зараз</span>
             <BookOpen className="h-4 w-4 text-primary-500" />
           </div>
           <p className="mt-2 text-2xl font-extrabold">{playing}</p>
         </div>
 
-        <div className="rounded-2xl border border-slate-200/80 bg-white p-5 dark:border-white/10 dark:bg-[#111522]">
-          <div className="flex items-center justify-between text-slate-400">
+        <div className="rounded-2xl border border-slate-200/80 bg-white p-5 dark:border-white/10 dark:bg-[#1c130c]">
+          <div className="flex items-center justify-between text-amber-200/70">
             <span className="text-xs font-semibold uppercase">Пройдено ігор</span>
             <Trophy className="h-4 w-4 text-emerald-500" />
           </div>
           <p className="mt-2 text-2xl font-extrabold text-emerald-500">{completed}</p>
         </div>
 
-        <div className="rounded-2xl border border-slate-200/80 bg-white p-5 dark:border-white/10 dark:bg-[#111522]">
-          <div className="flex items-center justify-between text-slate-400">
+        <div className="rounded-2xl border border-slate-200/80 bg-white p-5 dark:border-white/10 dark:bg-[#1c130c]">
+          <div className="flex items-center justify-between text-amber-200/70">
             <span className="text-xs font-semibold uppercase">Награно годин</span>
             <Clock className="h-4 w-4 text-amber-500" />
           </div>
@@ -139,7 +139,7 @@ export default function ProfilePage() {
         </div>
       </div>
 
-      <section className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm sm:p-8 dark:border-white/10 dark:bg-[#111522]">
+      <section className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm sm:p-8 dark:border-white/10 dark:bg-[#1c130c]">
         <div className="mb-6 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
           <div className="flex items-center gap-2.5">
             <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-rose-500/15 text-rose-500">
@@ -147,7 +147,7 @@ export default function ProfilePage() {
             </span>
             <div>
               <h2 className="text-lg font-extrabold">Улюблені ігри</h2>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-xs text-slate-500 dark:text-amber-200/70">
                 Ваша добірка найкращих тайтлів у профілі ({favoriteGames.length})
               </p>
             </div>
@@ -182,10 +182,10 @@ export default function ProfilePage() {
                       </Badge>
                     </div>
                     <h3 className="mt-3 text-2xl font-extrabold">{game.title}</h3>
-                    <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                    <p className="text-xs font-medium text-slate-500 dark:text-amber-200/70">
                       {game.developer} • ~{game.mainStoryHours} год.
                     </p>
-                    <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                    <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-amber-100/85">
                       {game.description}
                     </p>
                   </div>
@@ -231,7 +231,7 @@ export default function ProfilePage() {
                   </div>
                   <h3 className="mt-2 font-bold">{game.title}</h3>
                   <p className="text-xs text-slate-500">{game.developer}</p>
-                  <p className="mt-2 line-clamp-2 flex-1 text-xs text-slate-600 dark:text-slate-300">
+                  <p className="mt-2 line-clamp-2 flex-1 text-xs text-slate-600 dark:text-amber-100/85">
                     {game.description}
                   </p>
                   <div className="mt-4 flex items-center justify-between border-t border-slate-200/70 pt-3 dark:border-white/10">
@@ -265,7 +265,7 @@ export default function ProfilePage() {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-lg rounded-3xl border border-slate-200 bg-white p-6 shadow-2xl dark:border-white/15 dark:bg-[#111522]"
+            className="w-full max-w-lg rounded-3xl border border-slate-200 bg-white p-6 shadow-2xl dark:border-white/15 dark:bg-[#1c130c]"
           >
             <h3 className="text-lg font-extrabold">Додати гру до улюблених</h3>
             <p className="mt-1 text-xs text-slate-500">

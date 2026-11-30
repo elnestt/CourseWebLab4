@@ -101,7 +101,7 @@ export default function GamesListPage() {
             >
               {game.title}
             </Link>
-            <p className="text-xs text-slate-500 dark:text-slate-400">{game.developer}</p>
+            <p className="text-xs text-slate-500 dark:text-amber-200/70">{game.developer}</p>
           </div>
         </div>
       ),
@@ -120,7 +120,7 @@ export default function GamesListPage() {
       key: 'hours',
       header: 'Сюжет',
       render: (game) => (
-        <span className="text-slate-600 dark:text-slate-300">~{game.mainStoryHours} год.</span>
+        <span className="text-slate-600 dark:text-amber-100/85">~{game.mainStoryHours} год.</span>
       ),
     },
     {
@@ -163,7 +163,7 @@ export default function GamesListPage() {
       <div className="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
           <h1 className="text-2xl font-extrabold sm:text-3xl">Каталог відеоігор</h1>
-          <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+          <p className="mt-1 text-xs text-slate-500 dark:text-amber-200/70">
             Керування базою ігор: пошук, фільтрація, сортування та CRUD-операції
           </p>
         </div>
@@ -190,7 +190,7 @@ export default function GamesListPage() {
           ) : (
             <div className="grid max-h-72 grid-cols-1 gap-2.5 overflow-y-auto sm:grid-cols-2 lg:grid-cols-3">
               {(externalGamesQuery.data ?? []).map((ext) => (
-                <div key={ext.externalId} className="flex items-center justify-between gap-2 rounded-xl border border-slate-200/80 bg-white p-2.5 dark:border-white/10 dark:bg-[#111522]">
+                <div key={ext.externalId} className="flex items-center justify-between gap-2 rounded-xl border border-slate-200/80 bg-white p-2.5 dark:border-white/10 dark:bg-[#1c130c]">
                   <div className="flex min-w-0 items-center gap-2.5">
                     <img src={ext.coverUrl} alt={ext.title} className="h-10 w-14 shrink-0 rounded-lg object-cover" />
                     <div className="min-w-0">
@@ -206,7 +206,7 @@ export default function GamesListPage() {
         </div>
       )}
 
-      <div className="mb-6 grid grid-cols-1 gap-3 rounded-2xl border border-slate-200/80 bg-white p-4 md:grid-cols-12 dark:border-white/10 dark:bg-[#111522]">
+      <div className="mb-6 grid grid-cols-1 gap-3 rounded-2xl border border-slate-200/80 bg-white p-4 md:grid-cols-12 dark:border-white/10 dark:bg-[#1c130c]">
         <div className="md:col-span-4">
           <Input
             aria-label="Пошук ігор"
@@ -227,7 +227,7 @@ export default function GamesListPage() {
               setGenreId(e.target.value ? Number(e.target.value) : undefined);
               setPage(1);
             }}
-            className="h-10 w-full rounded-xl border border-slate-300 bg-white px-3 text-sm dark:border-white/15 dark:bg-[#0d111d]"
+            className="h-10 w-full rounded-xl border border-slate-300 bg-white px-3 text-sm dark:border-white/15 dark:bg-[#1c130c]"
           >
             <option value="">Усі жанри</option>
             {(genresQuery.data ?? []).map((g) => (
@@ -243,7 +243,7 @@ export default function GamesListPage() {
             aria-label="Сортування"
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value as NonNullable<GamesQuery['sortBy']>)}
-            className="h-10 flex-1 rounded-xl border border-slate-300 bg-white px-3 text-sm dark:border-white/15 dark:bg-[#0d111d]"
+            className="h-10 flex-1 rounded-xl border border-slate-300 bg-white px-3 text-sm dark:border-white/15 dark:bg-[#1c130c]"
           >
             <option value="rating">За рейтингом</option>
             <option value="releaseDate">За датою релізу</option>
@@ -276,7 +276,7 @@ export default function GamesListPage() {
               className={`h-10 cursor-pointer rounded-xl px-2.5 text-xs font-semibold transition ${
                 viewMode === mode.id
                   ? 'bg-primary-600 text-white'
-                  : 'bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-white/5 dark:text-slate-300'
+                  : 'bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-white/5 dark:text-amber-100/85'
               }`}
             >
               {mode.label}
@@ -305,7 +305,7 @@ export default function GamesListPage() {
               items={items}
               keyExtractor={(g) => g.id}
               renderItem={(game) => (
-                <div className="flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-xs dark:border-white/10 dark:bg-[#111522]">
+                <div className="flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-xs dark:border-white/10 dark:bg-[#1c130c]">
                   <img
                     src={game.coverUrl}
                     alt={game.title}
@@ -323,7 +323,7 @@ export default function GamesListPage() {
                       {game.title}
                     </Link>
                     <p className="text-xs text-slate-500">{game.developer}</p>
-                    <p className="mt-2 line-clamp-2 flex-1 text-xs text-slate-600 dark:text-slate-300">
+                    <p className="mt-2 line-clamp-2 flex-1 text-xs text-slate-600 dark:text-amber-100/85">
                       {game.description}
                     </p>
                     <div className="mt-4 flex items-center justify-between border-t border-slate-200/70 pt-3 dark:border-white/10">

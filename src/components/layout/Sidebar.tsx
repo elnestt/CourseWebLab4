@@ -26,13 +26,13 @@ export default function Sidebar() {
 
       <aside
         aria-label="Бічна навігація"
-        className={`fixed inset-y-0 left-0 z-50 flex flex-col border-r border-slate-200/80 bg-white transition-all duration-200 lg:static lg:translate-x-0 dark:border-white/10 dark:bg-[#0c101b] ${
+        className={`fixed inset-y-0 left-0 z-50 flex flex-col border-r border-slate-200/80 bg-white transition-all duration-200 lg:static lg:translate-x-0 dark:border-white/10 dark:bg-[#1c130c] ${
           isSidebarOpen ? 'translate-x-0' : '-translate-x-full'
         } ${isSidebarCollapsed ? 'lg:w-20' : 'w-64'}`}
       >
         <div className="flex h-16 items-center justify-between border-b border-slate-200/80 px-4 dark:border-white/10">
           {!isSidebarCollapsed && (
-            <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
+            <span className="text-xs font-bold uppercase tracking-wider text-amber-200/70">
               Навігація системи
             </span>
           )}
@@ -40,7 +40,7 @@ export default function Sidebar() {
             type="button"
             onClick={toggleSidebarCollapse}
             title="Згорнути / розгорнути панель"
-            className="hidden h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-slate-200 text-xs text-slate-600 hover:bg-slate-100 lg:flex dark:border-white/10 dark:text-slate-300 dark:hover:bg-white/10"
+            className="hidden h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-slate-200 text-xs text-slate-600 hover:bg-slate-100 lg:flex dark:border-white/10 dark:text-amber-100/85 dark:hover:bg-white/10"
           >
             {isSidebarCollapsed ? '»' : '«'}
           </button>
@@ -65,7 +65,7 @@ export default function Sidebar() {
                 `flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition-all ${
                   isActive
                     ? 'bg-primary-600 text-white shadow-sm shadow-primary-600/30'
-                    : 'text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-white/10'
+                    : 'text-slate-600 hover:bg-slate-100 dark:text-amber-100/85 dark:hover:bg-white/10'
                 }`
               }
             >
@@ -78,7 +78,7 @@ export default function Sidebar() {
         {user && !isSidebarCollapsed && (
           <div className="border-t border-slate-200/80 p-4 dark:border-white/10">
             <p className="truncate text-xs font-bold text-slate-900 dark:text-white">{user.name}</p>
-            <p className="truncate text-[11px] text-slate-500 dark:text-slate-400">{user.email}</p>
+            <p className="truncate text-[11px] text-slate-500 dark:text-amber-200/70">{user.email}</p>
           </div>
         )}
       </aside>

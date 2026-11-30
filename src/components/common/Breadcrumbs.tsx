@@ -15,11 +15,11 @@ export default function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
         const isLast = idx === items.length - 1;
         return (
           <span key={item.label} className="inline-flex items-center gap-1.5">
-            {idx > 0 && <span className="text-slate-400">/</span>}
+            {idx > 0 && <span className="text-amber-200/70">/</span>}
             {item.to && !isLast ? (
               <Link
                 to={item.to}
-                className="text-slate-500 transition hover:text-primary-600 dark:text-slate-400 dark:hover:text-primary-400"
+                className="text-slate-500 transition hover:text-primary-600 dark:text-amber-200/70 dark:hover:text-primary-400"
               >
                 {item.label}
               </Link>

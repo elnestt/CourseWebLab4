@@ -39,14 +39,14 @@ const TECH_STACK = [
 export default function AboutPage() {
   return (
     <section className="space-y-8">
-      <div className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-xs sm:p-8 dark:border-white/10 dark:bg-[#111522]">
+      <div className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-xs sm:p-8 dark:border-white/10 dark:bg-[#1c130c]">
         <Badge variant="primary" className="mb-3">
           Лабораторна робота № 4 • Frontend Architecture
         </Badge>
         <h1 className="text-2xl font-extrabold tracking-tight sm:text-4xl">
           Архітектура клієнта Game Tracker
         </h1>
-        <p className="mt-3 max-w-3xl text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-300">
+        <p className="mt-3 max-w-3xl text-sm leading-relaxed text-slate-600 sm:text-base dark:text-amber-100/85">
           Клієнтська частина вебзастосунку для обліку проходження відеоігор, керування ігровим
           беклогом, оцінювання та публікації рецензій. Інтегрується із серверним REST API та
           WebSocket-сервером на Render, розробленими у лабораторних роботах 1–3.

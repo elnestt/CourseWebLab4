@@ -94,7 +94,7 @@ export default function GameFormPage() {
       <form
         onSubmit={handleSubmit((data) => saveMutation.mutate(data))}
         noValidate
-        className="space-y-4 rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm sm:p-8 dark:border-white/10 dark:bg-[#111522]"
+        className="space-y-4 rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm sm:p-8 dark:border-white/10 dark:bg-[#1c130c]"
       >
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <FormField label="Назва гри" error={errors.title?.message}>
@@ -110,7 +110,7 @@ export default function GameFormPage() {
           <FormField label="Жанр" error={errors.genreId?.message}>
             <select
               {...register('genreId')}
-              className="h-10 w-full rounded-xl border border-slate-300 bg-white px-3 text-sm dark:border-white/15 dark:bg-[#0d111d]"
+              className="h-10 w-full rounded-xl border border-slate-300 bg-white px-3 text-sm dark:border-white/15 dark:bg-[#1c130c]"
             >
               <option value="">Оберіть жанр...</option>
               {(genresQuery.data ?? []).map((genre) => (
@@ -153,7 +153,7 @@ export default function GameFormPage() {
             rows={4}
             placeholder="Опишіть сюжет, сеттинг та ключові механіки гри..."
             {...register('description')}
-            className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm outline-none transition focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 dark:border-white/15 dark:bg-[#0d111d]"
+            className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm outline-none transition focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 dark:border-white/15 dark:bg-[#1c130c]"
           />
         </FormField>
 

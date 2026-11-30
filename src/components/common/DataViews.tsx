@@ -22,21 +22,21 @@ export function DataTable<T>({
 }: TableProps<T>) {
   if (items.length === 0) {
     return (
-      <div className="rounded-2xl border border-dashed border-slate-300 p-10 text-center text-sm text-slate-500 dark:border-white/15 dark:text-slate-400">
+      <div className="rounded-2xl border border-dashed border-slate-300 p-10 text-center text-sm text-slate-500 dark:border-white/15 dark:text-amber-200/70">
         {emptyMessage}
       </div>
     );
   }
 
   return (
-    <div className="overflow-x-auto rounded-2xl border border-slate-200/80 bg-white shadow-xs dark:border-white/10 dark:bg-[#111522]">
+    <div className="overflow-x-auto rounded-2xl border border-slate-200/80 bg-white shadow-xs dark:border-white/10 dark:bg-[#1c130c]">
       <table className="min-w-full divide-y divide-slate-200/80 dark:divide-white/10">
         <thead className="bg-slate-50 dark:bg-white/5">
           <tr>
             {columns.map((col) => (
               <th
                 key={col.key}
-                className={`px-5 py-3.5 text-left text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 ${col.className ?? ''}`}
+                className={`px-5 py-3.5 text-left text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-amber-200/70 ${col.className ?? ''}`}
               >
                 {col.header}
               </th>
@@ -77,7 +77,7 @@ export function DataList<T>({
 }: CollectionProps<T>) {
   if (items.length === 0) {
     return (
-      <div className="rounded-2xl border border-dashed border-slate-300 p-10 text-center text-sm text-slate-500 dark:border-white/15 dark:text-slate-400">
+      <div className="rounded-2xl border border-dashed border-slate-300 p-10 text-center text-sm text-slate-500 dark:border-white/15 dark:text-amber-200/70">
         {emptyMessage}
       </div>
     );
@@ -88,7 +88,7 @@ export function DataList<T>({
       {items.map((item) => (
         <li
           key={keyExtractor(item)}
-          className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs transition hover:border-primary-500/40 dark:border-white/10 dark:bg-[#111522]"
+          className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs transition hover:border-primary-500/40 dark:border-white/10 dark:bg-[#1c130c]"
         >
           {renderItem(item)}
         </li>
@@ -105,7 +105,7 @@ export function DataGrid<T>({
 }: CollectionProps<T>) {
   if (items.length === 0) {
     return (
-      <div className="rounded-2xl border border-dashed border-slate-300 p-10 text-center text-sm text-slate-500 dark:border-white/15 dark:text-slate-400">
+      <div className="rounded-2xl border border-dashed border-slate-300 p-10 text-center text-sm text-slate-500 dark:border-white/15 dark:text-amber-200/70">
         {emptyMessage}
       </div>
     );

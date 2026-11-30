@@ -18,7 +18,7 @@ export default function Card({
 }: CardProps) {
   return (
     <article
-      className={`group flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary-500/40 hover:shadow-xl hover:shadow-primary-500/10 dark:border-white/10 dark:bg-[#111522] dark:hover:border-primary-400/40 dark:hover:shadow-primary-500/15 ${className}`}
+      className={`group flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary-500/40 hover:shadow-xl hover:shadow-primary-500/10 dark:border-white/10 dark:bg-[#1c130c] dark:hover:border-primary-400/40 dark:hover:shadow-primary-500/15 ${className}`}
       {...props}
     >
       <div>
@@ -33,13 +33,13 @@ export default function Card({
                 </h3>
               )}
               {subtitle && (
-                <p className="mt-0.5 text-xs font-medium text-slate-500 dark:text-slate-400">
+                <p className="mt-0.5 text-xs font-medium text-slate-500 dark:text-amber-200/70">
                   {subtitle}
                 </p>
               )}
             </header>
           )}
-          <div className="text-sm text-slate-600 dark:text-slate-300">{children}</div>
+          <div className="text-sm text-slate-600 dark:text-amber-100/85">{children}</div>
         </div>
       </div>
 

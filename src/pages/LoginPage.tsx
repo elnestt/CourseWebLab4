@@ -48,8 +48,8 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-50 px-4 dark:bg-[#090b10]">
-      <div className="w-full max-w-md rounded-3xl border border-slate-200/80 bg-white p-8 shadow-xl dark:border-white/10 dark:bg-[#111522]">
+    <div className="flex min-h-screen items-center justify-center bg-slate-50 px-4 dark:bg-[#1c130c]">
+      <div className="w-full max-w-md rounded-3xl border border-slate-200/80 bg-white p-8 shadow-xl dark:border-white/10 dark:bg-[#1c130c]">
         <div className="mb-6 text-center">
           <span className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-primary-500 to-indigo-600 text-white shadow-md shadow-primary-600/30">
             <Gamepad2 className="h-6 w-6" />
@@ -57,7 +57,7 @@ export default function LoginPage() {
           <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white">
             Вхід у Game Tracker
           </h1>
-          <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+          <p className="mt-1 text-xs text-slate-500 dark:text-amber-200/70">
             Авторизуйтесь для доступу до панелі керування, профілю та щоденника
           </p>
         </div>
@@ -85,7 +85,7 @@ export default function LoginPage() {
           </Button>
         </form>
 
-        <div className="mt-5 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+        <div className="mt-5 flex items-center justify-between text-xs text-slate-500 dark:text-amber-200/70">
           <Link to="/" className="hover:text-primary-500">
             ← На вітрину
           </Link>

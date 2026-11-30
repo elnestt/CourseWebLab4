@@ -15,7 +15,7 @@ export default function FormField({ label, error, hint, children }: FormFieldPro
       </span>
       {children}
       {hint && !error && (
-        <span className="block text-xs text-slate-500 dark:text-slate-400">{hint}</span>
+        <span className="block text-xs text-slate-500 dark:text-amber-200/70">{hint}</span>
       )}
       {error && (
         <span role="alert" className="block text-xs font-medium text-rose-500">

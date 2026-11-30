@@ -21,7 +21,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
         <input
           ref={ref}
           id={inputId}
-          className={`h-10 w-full rounded-xl border border-amber-900/25 bg-[#fdf8ee] px-3.5 text-sm text-[#2b1d12] placeholder:text-amber-900/40 outline-none transition focus:border-amber-600 focus:ring-2 focus:ring-amber-500/20 dark:border-amber-500/25 dark:bg-[#160f0a] dark:text-amber-50 dark:placeholder:text-amber-200/35 dark:focus:border-amber-400 ${
+          className={`h-10 w-full rounded-xl border border-amber-900/25 bg-[#fdf8ee] px-3.5 text-sm text-[#2b1d12] placeholder:text-amber-900/40 outline-none transition focus:border-amber-600 focus:ring-2 focus:ring-amber-500/20 dark:border-amber-500/25 dark:bg-[#1c130c] dark:text-amber-50 dark:placeholder:text-amber-200/35 dark:focus:border-amber-400 ${
             error ? 'border-red-600 focus:border-red-600' : ''
           } ${className}`}
           {...props}

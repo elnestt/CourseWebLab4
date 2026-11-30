@@ -40,10 +40,10 @@ export default function ConfirmModal({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl dark:border-white/15 dark:bg-[#111522]"
+        className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl dark:border-white/15 dark:bg-[#1c130c]"
       >
         <h3 className="text-lg font-bold text-slate-900 dark:text-white">{title}</h3>
-        <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">{description}</p>
+        <p className="mt-2 text-sm text-slate-600 dark:text-amber-100/85">{description}</p>
         <div className="mt-6 flex justify-end gap-2.5">
           <Button variant="secondary" onClick={onCancel} disabled={isLoading}>
             Скасувати

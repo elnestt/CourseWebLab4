@@ -8,7 +8,7 @@ export default function NotFoundPage() {
         404
       </p>
       <h1 className="mt-4 text-2xl font-extrabold sm:text-3xl">Рівень не знайдено</h1>
-      <p className="mt-2 max-w-md text-sm text-slate-500 dark:text-slate-400">
+      <p className="mt-2 max-w-md text-sm text-slate-500 dark:text-amber-200/70">
         Схоже, ви звернули не туди або ця сторінка ще не відкрита на карті.
       </p>
       <Link to="/" className="mt-6">

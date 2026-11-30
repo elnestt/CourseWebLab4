@@ -87,7 +87,7 @@ export default function UserPublicProfilePage() {
         ]}
       />
 
-      <div className="mb-6 flex flex-col justify-between gap-5 rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm sm:flex-row sm:items-start sm:p-8 dark:border-white/10 dark:bg-[#111522]">
+      <div className="mb-6 flex flex-col justify-between gap-5 rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm sm:flex-row sm:items-start sm:p-8 dark:border-white/10 dark:bg-[#1c130c]">
         <div className="flex items-start gap-4">
           <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-primary-500 to-indigo-600 text-xl font-extrabold text-white shadow-md shadow-primary-600/30">
             {initials}
@@ -101,7 +101,7 @@ export default function UserPublicProfilePage() {
               </Badge>
               {isOwnProfile && <Badge variant="success">Це ваш профіль</Badge>}
             </div>
-            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-600 dark:text-amber-100/85">
               {player.bio || 'Користувач ще не додав інформацію про себе.'}
             </p>
           </div>
@@ -123,24 +123,24 @@ export default function UserPublicProfilePage() {
       </div>
 
       <div className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <div className="rounded-2xl border border-slate-200/80 bg-white p-5 dark:border-white/10 dark:bg-[#111522]">
-          <div className="flex items-center justify-between text-slate-400">
+        <div className="rounded-2xl border border-slate-200/80 bg-white p-5 dark:border-white/10 dark:bg-[#1c130c]">
+          <div className="flex items-center justify-between text-amber-200/70">
             <span className="text-xs font-semibold uppercase">Грає зараз</span>
             <BookOpen className="h-4 w-4 text-primary-500" />
           </div>
           <p className="mt-2 text-2xl font-extrabold">{player.stats.playing}</p>
         </div>
 
-        <div className="rounded-2xl border border-slate-200/80 bg-white p-5 dark:border-white/10 dark:bg-[#111522]">
-          <div className="flex items-center justify-between text-slate-400">
+        <div className="rounded-2xl border border-slate-200/80 bg-white p-5 dark:border-white/10 dark:bg-[#1c130c]">
+          <div className="flex items-center justify-between text-amber-200/70">
             <span className="text-xs font-semibold uppercase">Пройдено ігор</span>
             <Trophy className="h-4 w-4 text-emerald-500" />
           </div>
           <p className="mt-2 text-2xl font-extrabold text-emerald-500">{player.stats.completed}</p>
         </div>
 
-        <div className="rounded-2xl border border-slate-200/80 bg-white p-5 dark:border-white/10 dark:bg-[#111522]">
-          <div className="flex items-center justify-between text-slate-400">
+        <div className="rounded-2xl border border-slate-200/80 bg-white p-5 dark:border-white/10 dark:bg-[#1c130c]">
+          <div className="flex items-center justify-between text-amber-200/70">
             <span className="text-xs font-semibold uppercase">Награно годин</span>
             <Clock className="h-4 w-4 text-amber-500" />
           </div>
@@ -148,14 +148,14 @@ export default function UserPublicProfilePage() {
         </div>
       </div>
 
-      <section className="mb-8 rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm sm:p-8 dark:border-white/10 dark:bg-[#111522]">
+      <section className="mb-8 rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm sm:p-8 dark:border-white/10 dark:bg-[#1c130c]">
         <div className="mb-5 flex items-center gap-2.5">
           <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-rose-500/15 text-rose-500">
             <Heart className="h-5 w-5 fill-current" />
           </span>
           <div>
             <h2 className="text-lg font-extrabold">Улюблені ігри гравця</h2>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
+            <p className="text-xs text-slate-500 dark:text-amber-200/70">
               Обрана колекція ({player.favoriteGames.length})
             </p>
           </div>
@@ -192,7 +192,7 @@ export default function UserPublicProfilePage() {
                       {game.title}
                     </Link>
                     <p className="text-xs font-medium text-slate-500">{game.developer}</p>
-                    <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                    <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-amber-100/85">
                       {game.description}
                     </p>
                   </div>
@@ -232,7 +232,7 @@ export default function UserPublicProfilePage() {
         )}
       </section>
 
-      <section className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm sm:p-8 dark:border-white/10 dark:bg-[#111522]">
+      <section className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm sm:p-8 dark:border-white/10 dark:bg-[#1c130c]">
         <h2 className="mb-4 text-lg font-extrabold">Останні проходження гравця</h2>
         {player.recentLogs.length === 0 ? (
           <p className="text-sm text-slate-500">Записів у щоденнику поки немає.</p>
@@ -260,7 +260,7 @@ export default function UserPublicProfilePage() {
                       {log.platform} • {log.hoursPlayed} год.
                     </p>
                     {log.notes && (
-                      <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">{log.notes}</p>
+                      <p className="mt-1 text-xs text-slate-600 dark:text-amber-100/85">{log.notes}</p>
                     )}
                   </div>
                 </div>

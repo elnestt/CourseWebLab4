@@ -17,7 +17,7 @@ export function TableSkeleton({ rows = 5 }: { rows?: number }) {
       {Array.from({ length: rows }, (_, i) => (
         <div
           key={i}
-          className="flex items-center gap-4 rounded-2xl border border-slate-200/80 bg-white p-4 dark:border-white/10 dark:bg-[#111522]"
+          className="flex items-center gap-4 rounded-2xl border border-slate-200/80 bg-white p-4 dark:border-white/10 dark:bg-[#1c130c]"
         >
           <Skeleton className="h-12 w-16 shrink-0" />
           <div className="flex-1 space-y-2">
@@ -41,7 +41,7 @@ export function GridSkeleton({ cards = 6 }: { cards?: number }) {
       {Array.from({ length: cards }, (_, i) => (
         <div
           key={i}
-          className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-4 dark:border-white/10 dark:bg-[#111522]"
+          className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-4 dark:border-white/10 dark:bg-[#1c130c]"
         >
           <Skeleton className="mb-4 h-40 w-full" />
           <Skeleton className="mb-2 h-5 w-2/3" />

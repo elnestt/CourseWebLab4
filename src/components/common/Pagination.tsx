@@ -16,8 +16,8 @@ export default function Pagination({
   if (totalPages <= 1 && !totalItems) return null;
 
   return (
-    <div className="mt-6 flex flex-col items-center justify-between gap-3 rounded-2xl border border-slate-200/80 bg-white px-4 py-3 sm:flex-row dark:border-white/10 dark:bg-[#111522]">
-      <p className="text-xs text-slate-500 dark:text-slate-400">
+    <div className="mt-6 flex flex-col items-center justify-between gap-3 rounded-2xl border border-slate-200/80 bg-white px-4 py-3 sm:flex-row dark:border-white/10 dark:bg-[#1c130c]">
+      <p className="text-xs text-slate-500 dark:text-amber-200/70">
         Сторінка <span className="font-bold text-slate-900 dark:text-white">{page}</span> із{' '}
         <span className="font-bold text-slate-900 dark:text-white">{totalPages}</span>
         {typeof totalItems === 'number' && ` (усього записів: ${totalItems})`}

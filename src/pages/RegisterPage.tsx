@@ -35,11 +35,11 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-50 px-4 dark:bg-[#090b10]">
-      <div className="w-full max-w-md rounded-3xl border border-slate-200/80 bg-white p-8 shadow-xl dark:border-white/10 dark:bg-[#111522]">
+    <div className="flex min-h-screen items-center justify-center bg-slate-50 px-4 dark:bg-[#1c130c]">
+      <div className="w-full max-w-md rounded-3xl border border-slate-200/80 bg-white p-8 shadow-xl dark:border-white/10 dark:bg-[#1c130c]">
         <div className="mb-6 text-center">
           <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white">Реєстрація</h1>
-          <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+          <p className="mt-1 text-xs text-slate-500 dark:text-amber-200/70">
             Створіть обліковий запис гравця Game Tracker
           </p>
         </div>
@@ -79,7 +79,7 @@ export default function RegisterPage() {
           </Button>
         </form>
 
-        <p className="mt-5 text-center text-xs text-slate-500 dark:text-slate-400">
+        <p className="mt-5 text-center text-xs text-slate-500 dark:text-amber-200/70">
           Вже маєте акаунт?{' '}
           <Link
             to="/login"

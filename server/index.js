@@ -1,3 +1,5 @@
+import http from 'http';
+import { Server } from 'socket.io';
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -385,6 +387,73 @@ async function getCatalogWithGenres(db, extraGames = []) {
 }
 
 const app = express();
+const httpServer = http.createServer(app);
+const io = new Server(httpServer, {
+  cors: {
+    origin: process.env.FRONTEND_URL || '*',
+    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'],
+  },
+});
+
+const onlineUsers = new Map();
+
+io.use((socket, next) => {
+  const token = socket.handshake.auth?.token;
+  if (!token) return next(new Error('Unauthorized'));
+  try {
+    const payload = JSON.parse(Buffer.from(token.split('.')[1], 'base64url').toString());
+    socket.userId = payload.sub || payload.id;
+    next();
+  } catch {
+    next();
+  }
+});
+
+io.on('connection', (socket) => {
+  if (socket.userId) {
+    socket.join('user:' + socket.userId);
+    onlineUsers.set(socket.userId, (onlineUsers.get(socket.userId) || 0) + 1);
+    io.emit('users:online', Array.from(onlineUsers.keys()));
+    socket.emit('notification', {
+      type: 'success',
+      title: 'Гільдійський вісник',
+      message: 'Зв’язок із Таверною встановлено у реальному часі!',
+    });
+  }
+
+  socket.on('disconnect', () => {
+    if (socket.userId) {
+      const left = (onlineUsers.get(socket.userId) || 1) - 1;
+      if (left <= 0) onlineUsers.delete(socket.userId);
+      else onlineUsers.set(socket.userId, left);
+      io.emit('users:online', Array.from(onlineUsers.keys()));
+    }
+  });
+});
+
+app.use((req, res, next) => {
+  res.on('finish', () => {
+    if (['POST', 'PUT', 'PATCH', 'DELETE'].includes(req.method) && res.statusCode < 400) {
+      if (req.path.startsWith('/api/logs')) {
+        io.emit('logs:changed');
+        io.emit('notification', {
+          type: 'info',
+          title: 'Журнал квестів',
+          message: 'Оновлено запис у літописі проходжень',
+        });
+      }
+      if (req.path.startsWith('/api/games')) {
+        io.emit('games:changed');
+        io.emit('notification', {
+          type: 'warning',
+          title: 'Дошка оголошень',
+          message: 'Магістр оновив реєстр сувоїв',
+        });
+      }
+    }
+  });
+  next();
+});
 app.use(cors());
 app.use(express.json());
 
@@ -888,6 +957,6 @@ app.delete('/api/logs/:id', authMiddleware, (req, res) => {
   res.status(204).end();
 });
 
-app.listen(PORT, () => {
+httpServer.listen(PORT, () => {
   console.log(`GameTracker REST API (SteamSpy + Steam Store) запущено на http://localhost:${PORT}/api`);
 });
